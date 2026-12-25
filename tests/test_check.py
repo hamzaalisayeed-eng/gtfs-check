@@ -90,6 +90,7 @@ PLANTED = [
 
 class Valid(FeedCase):
     def test_full_feed_has_no_findings(self):
+        self.zones()    # Windows without tzdata cannot confirm zone names, and says so
         self.assertEqual(self.codes(BASE), [])
         self.assertTrue(self.last["complete"])
 

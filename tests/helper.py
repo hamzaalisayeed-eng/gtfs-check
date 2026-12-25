@@ -166,11 +166,12 @@ class FeedCase(unittest.TestCase):
         self.n = 0
 
     def zones(self):
-        """Use our own Toronto, Chicago and Vancouver, from the published US/Canada rule since 2007."""
+        """Use our own zones, from the published US/Canada rule since 2007. New_York is one that get_zone probes for."""
         import zoneinfo
         base = os.path.join(self.dir, "tz")
         os.makedirs(os.path.join(base, "America"))
-        for city, h, a, b in (("Toronto", 5, "EST", "EDT"), ("Chicago", 6, "CST", "CDT"), ("Vancouver", 8, "PST", "PDT")):
+        for city, h, a, b in (("Toronto", 5, "EST", "EDT"), ("New_York", 5, "EST", "EDT"),
+                              ("Chicago", 6, "CST", "CDT"), ("Vancouver", 8, "PST", "PDT")):
             with open(os.path.join(base, "America", city), "wb") as f:
                 f.write(tzif("%s%d%s,M3.2.0,M11.1.0" % (a, h, b), -h * 3600, 3600 - h * 3600, a, b))
         old = zoneinfo.TZPATH
