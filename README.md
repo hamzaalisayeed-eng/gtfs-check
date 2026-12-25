@@ -139,6 +139,9 @@ If you want the most complete validation inside Claude, use one of the validator
 
 ## Limitations
 
+- Its findings have not been compared with the official validator's output on the same feeds.
+- Data rows with an extra trailing comma, or with empty last values left out, are reported as damage although nothing is lost;
+  `subset` then needs `--despite-damage`.
 - Rules follow the GTFS Schedule reference as of 17 December 2026. Not covered: stops against shapes, whether pathways connect a
   station, flex window overlaps, GeoJSON geometry, fare logic, live web addresses, and style advice. Full list in
   [`references/checks.md`](skills/gtfs-check/references/checks.md).
