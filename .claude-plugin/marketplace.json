@@ -1,0 +1,12 @@
+{
+  "name": "gtfs-check",
+  "description": "Checks, explores, compares and cuts GTFS Schedule transit feeds.",
+  "owner": { "name": "hamzaalisayeed-eng" },
+  "plugins": [
+    {
+      "name": "gtfs-check",
+      "source": "./",
+      "description": "Checks, explores, compares and cuts GTFS Schedule transit feeds, and answers which trips run on a date."
+    }
+  ]
+}
